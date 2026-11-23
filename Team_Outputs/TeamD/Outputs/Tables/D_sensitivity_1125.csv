@@ -1,0 +1,16 @@
+"Model","N","Term","Estimate","p_value","Adj_R2"
+"Final model",299,"(Intercept)",95.2,"< 0.001",0.84
+"Final model",299,"Hospital",-0.00157,"0.003",0.84
+"Final model",299,"Smoking",0.00192,"0.031",0.84
+"Final model",299,"ASB",-0.867,"< 0.001",0.84
+"Final model",299,"Participation",0.193,"< 0.001",0.84
+"Without County Councils",288,"(Intercept)",95.1,"< 0.001",0.84
+"Without County Councils",288,"Hospital",-0.00155,"0.004",0.84
+"Without County Councils",288,"Smoking",0.00197,"0.032",0.84
+"Without County Councils",288,"ASB",-0.869,"< 0.001",0.84
+"Without County Councils",288,"Participation",0.194,"< 0.001",0.84
+"All available rows",316,"(Intercept)",95.1,"< 0.001",0.85
+"All available rows",316,"Hospital",-0.00155,"0.002",0.85
+"All available rows",316,"Smoking",0.00206,"0.017",0.85
+"All available rows",316,"ASB",-0.869,"< 0.001",0.85
+"All available rows",316,"Participation",0.193,"< 0.001",0.85

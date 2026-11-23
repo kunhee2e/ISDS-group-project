@@ -1,0 +1,8 @@
+# RStudio 개인 설정 (각자 컴퓨터마다 다름)
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# macOS
+.DS_Store

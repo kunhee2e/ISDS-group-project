@@ -1,0 +1,36 @@
+Authority,Variable,Value,LowerFence,UpperFence,Status
+Barking and Dagenham LB,SACR,30.1,-4.4875,28.6125,Review
+Brent LB,SACR,30.6,-4.4875,28.6125,Review
+Ealing LB,SACR,29.8,-4.4875,28.6125,Review
+Hammersmith and Fulham LB,SACR,30,-4.4875,28.6125,Review
+Haringey LB,SACR,32.9,-4.4875,28.6125,Review
+Islington LB,SACR,31.1,-4.4875,28.6125,Review
+Lambeth LB,SACR,30.6,-4.4875,28.6125,Review
+Newham LB,SACR,42.3,-4.4875,28.6125,Review
+Redbridge LB,SACR,28.9,-4.4875,28.6125,Review
+Waltham Forest LB,SACR,36.3,-4.4875,28.6125,Review
+Manchester MD,SACR,38,-4.4875,28.6125,Review
+Nottingham UA,SACR,29.3,-4.4875,28.6125,Review
+Reading UA,SACR,30.3,-4.4875,28.6125,Review
+Slough UA,SACR,35.1,-4.4875,28.6125,Review
+Bromley LB,Litter,24,-4.5,15.5,Review
+Harrow LB,Litter,19,-4.5,15.5,Review
+Merton LB,Litter,21,-4.5,15.5,Review
+Newham LB,Litter,18,-4.5,15.5,Review
+Redbridge LB,Litter,17,-4.5,15.5,Review
+Waltham Forest LB,Litter,23,-4.5,15.5,Review
+Trafford MD,Litter,18,-4.5,15.5,Review
+Doncaster MD,Litter,18,-4.5,15.5,Review
+Bradford MD,Litter,19,-4.5,15.5,Review
+Thurrock UA,Litter,23,-4.5,15.5,Review
+Hart DC,Litter,18,-4.5,15.5,Review
+St Albans DC,Litter,18,-4.5,15.5,Review
+Wellingborough DC,Litter,17,-4.5,15.5,Review
+Liverpool MD,Hospital,2856,324.5,2686.5,Review
+Newcastle upon Tyne MD,Hospital,2747,324.5,2686.5,Review
+City of London LB,ASU,53.9,15.5375,33.8375,Review
+Merton LB,ASU,34.9,15.5375,33.8375,Review
+Fylde DC,ASU,34.7,15.5375,33.8375,Review
+Barking and Dagenham LB,ASB,39.1,-1.49999999999999,38.3,Review
+Newham LB,ASB,47.9,-1.49999999999999,38.3,Review
+Tower Hamlets LB,ASB,45.9,-1.49999999999999,38.3,Review
