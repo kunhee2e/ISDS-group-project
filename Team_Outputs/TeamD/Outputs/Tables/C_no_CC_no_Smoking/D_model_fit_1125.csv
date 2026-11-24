@@ -1,0 +1,5 @@
+"Model","Formula","N","R2","Adj_R2","RMSE","LOO_RMSE","AIC"
+"Full candidate","Overall ~ SACR + Litter + Hospital + C02 + Stage + ASU + ASB +      Participation + Belonging",288,0.84974219811485,0.84375366253247,2.84641606654683,3.0038500390564,1445.83954820457
+"Backward-selected candidate","Overall ~ Hospital + ASB + Participation",288,0.843291491344989,0.84163611977469,2.90687365073263,2.95925860527216,1441.94561346106
+"Fixed comparison","Overall ~ Hospital + ASB + Participation",288,0.843291491344989,0.84163611977469,2.90687365073263,2.95925860527216,1441.94561346106
+"Fixed comparison, available rows","Overall ~ Hospital + ASB + Participation",289,0.84228149243842,0.840621297621982,2.91126160223622,2.96344740513506,1447.78948509847
