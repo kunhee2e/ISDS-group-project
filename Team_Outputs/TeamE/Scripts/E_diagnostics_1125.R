@@ -26,7 +26,8 @@ png("Team_Outputs/TeamE/Outputs/Figures/E_scale_location_1125.png",
 plot(final_model, which = 3)
 dev.off()
 
-png("Team_Outputs/TeamE/Outputs/Figures/E_residual_leverage_1125.png",
+# which = 4 gives Cook's distance; which = 5 gives Residuals vs Leverage.
+png("Team_Outputs/TeamE/Outputs/Figures/E_cooks_distance_1125.png",
     width = 8, height = 5, units = "in", res = 300)
 plot(final_model, which = 4)
 dev.off()
