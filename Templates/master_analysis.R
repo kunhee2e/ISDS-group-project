@@ -1,75 +1,33 @@
+# ISDS Group Mini-Project 2026 — Master Analysis Script
+# Team A: Jewoo Lee | Updated 25 November 2026
+# Open the project's .Rproj file, then run this script from the project root.
 
-# ============================================================
-# ISDS Group Mini-Project 2026
-# Master Analysis Script — Group 6
-# ============================================================
-
-# Run from the RStudio project root.
-
-
-# ============================================================
-# STEP 1 — Load Shared Data
-# ============================================================
-
+# STEP 1 — Shared data (Team A)
 data <- read.csv("Data/data_clean.csv")
+print(dim(data))
+print(colSums(is.na(data)))
 
-dim(data)
-names(data)
-colSums(is.na(data))
+# STEP 2 — Team B: EDA (Yan Lin)
+source("Team_Outputs/TeamB/Scripts/B_Revised.R", local = new.env())
 
+# STEP 3 — Team C: EDA (Li HaoXuan)
+source("Team_Outputs/TeamC/Scripts/C_Revised.R", local = new.env())
 
-# ============================================================
-# STEP 2 — Team B: Exploratory Data Analysis
-# ============================================================
-
-# Team B: Yan Lin
-# Variables: SACR, Litter, ASB, ASU, Hospital
-
-# Add Team B's final script here when available.
-# source("Team_Outputs/TeamB/Scripts/B_Revised.R")
-
-
-# ============================================================
-# STEP 3 — Team C: Exploratory Data Analysis
-# ============================================================
-
-# Team C: HaoXuan Li
-# Variables: Smoking, C02, Stage,
-# Participation, Belonging, Overall
-
-# Uncomment this line when integrating Team C.
-# source("Team_Outputs/TeamC/Scripts/C_Revised.R")
-
-
-# ============================================================
-# STEP 4 — Team D: Multiple Linear Regression
-# ============================================================
-
-# Team D: Kunhee Park
-
-# Correlation matrix, backward elimination, final model and sensitivity checks.
-# Creates final_model and model_df, which Team E's diagnostics use.
+# STEP 4 — Team D: Regression (Kunhee Park)
 source("Team_Outputs/TeamD/Scripts/D_model_v1.R")
 
+# Model comparisons: excluding CCs, with and without Smoking
+source("Team_Outputs/TeamD/Scripts/D_model_B_no_CC_keep_Smoking.R",
+       local = new.env())
+source("Team_Outputs/TeamD/Scripts/D_model_C_no_CC_no_Smoking.R",
+       local = new.env())
 
-# ============================================================
-# STEP 5 — Team E: Model Diagnostics
-# ============================================================
+# STEP 5 — Team E: Diagnostics (Yuanyuan Wang)
+source(
+  "Team_Outputs/TeamE/Scripts/E_diagnostics_1125.R",
+  local = new.env()
+)
 
-# Team E: Yuanyuan Wang
-
-# Add Team E's diagnostics after Team D's model.
-# The diagnostics must use the agreed fitted model.
-
-
-# ============================================================
-# STEP 6 — Final Integration & Validation
-# ============================================================
-
-# Check:
-# 1. All scripts run in the correct order.
-# 2. Models and diagnostics use consistent observations.
-# 3. Figures and tables match the final outputs.
-# 4. All exclusions and transformations are documented.
-
-cat("Master script setup completed.\n")
+# STEP 6 — Final check
+stopifnot(nobs(final_model) == 299L)
+cat("Master script run finished.\n")
