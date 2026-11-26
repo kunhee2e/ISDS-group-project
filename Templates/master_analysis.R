@@ -22,6 +22,9 @@ source("Team_Outputs/TeamD/Scripts/D_model_B_no_CC_keep_Smoking.R",
 source("Team_Outputs/TeamD/Scripts/D_model_C_no_CC_no_Smoking.R",
        local = new.env())
 
+# One table comparing Models A, B and C (for the report)
+source("Team_Outputs/TeamD/Scripts/D_model_comparison.R", local = new.env())
+
 # STEP 5 — Team E: Diagnostics (Yuanyuan Wang)
 source(
   "Team_Outputs/TeamE/Scripts/E_diagnostics_1125.R",
