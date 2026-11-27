@@ -14,7 +14,8 @@ source("Team_Outputs/TeamB/Scripts/B_Revised.R", local = new.env())
 source("Team_Outputs/TeamC/Scripts/C_Revised.R", local = new.env())
 
 # STEP 4 — Team D: Regression (Kunhee Park)
-source("Team_Outputs/TeamD/Scripts/D_model_v1.R")
+# Model A: original model on all authorities (kept as a comparison)
+source("Team_Outputs/TeamD/Scripts/D_model_v1.R", local = new.env())
 
 # Model comparisons: excluding CCs, with and without Smoking
 source("Team_Outputs/TeamD/Scripts/D_model_B_no_CC_keep_Smoking.R",
@@ -25,6 +26,9 @@ source("Team_Outputs/TeamD/Scripts/D_model_C_no_CC_no_Smoking.R",
 # One table comparing Models A, B and C (for the report)
 source("Team_Outputs/TeamD/Scripts/D_model_comparison.R", local = new.env())
 
+# Main model (Model C): County Councils and Smoking excluded
+source("Team_Outputs/TeamD/Scripts/D_final_model.R")
+
 # STEP 5 — Team E: Diagnostics (Yuanyuan Wang)
 source(
   "Team_Outputs/TeamE/Scripts/E_diagnostics_1125.R",
@@ -32,5 +36,5 @@ source(
 )
 
 # STEP 6 — Final check
-stopifnot(nobs(final_model) == 299L)
+stopifnot(nobs(final_model) == 288L)   # Model C
 cat("Master script run finished.\n")

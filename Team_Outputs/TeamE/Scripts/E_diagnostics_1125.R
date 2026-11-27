@@ -1,14 +1,9 @@
-# Team E: Model A residual diagnostics
+# Team E: residual diagnostics for the agreed main model (Model C)
 # Run this script from the project root.
+# Updated 27 November 2026: the main model changed from Model A to Model C,
+# so the model now comes from Team D's D_final_model.R instead of being refitted here.
 
-df <- read.csv("Data/data_clean.csv")
-
-# Use D's complete-case sample and final four-predictor model.
-model_df <- df[complete.cases(df[, c("SACR", "Litter", "Hospital", "Smoking",
-                                    "C02", "Stage", "ASU", "ASB",
-                                    "Participation", "Belonging", "Overall")]), ]
-final_model <- lm(Overall ~ Hospital + Smoking + ASB + Participation,
-                  data = model_df)
+source("Team_Outputs/TeamD/Scripts/D_final_model.R")   # creates final_model and model_df
 
 # Save each standard diagnostic plot covered in the Week 6 workshop.
 png("Team_Outputs/TeamE/Outputs/Figures/E_residual_fitted_1125.png",
@@ -33,5 +28,5 @@ plot(final_model, which = 4)
 dev.off()
 
 # Check the sample size and adjusted R-squared against D's model output.
-cat("Model A sample size:", nrow(model_df), "\n")
-cat("Model A adjusted R-squared:", summary(final_model)$adj.r.squared, "\n")
+cat("Model C sample size:", nrow(model_df), "\n")
+cat("Model C adjusted R-squared:", summary(final_model)$adj.r.squared, "\n")
