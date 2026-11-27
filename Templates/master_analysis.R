@@ -29,6 +29,9 @@ source("Team_Outputs/TeamD/Scripts/D_model_comparison.R", local = new.env())
 # Main model (Model C): County Councils and Smoking excluded
 source("Team_Outputs/TeamD/Scripts/D_final_model.R")
 
+# One results table for the main model (for the slides and the report)
+source("Team_Outputs/TeamD/Scripts/D_final_table.R", local = new.env())
+
 # STEP 5 — Team E: Diagnostics (Yuanyuan Wang)
 source(
   "Team_Outputs/TeamE/Scripts/E_diagnostics_1125.R",

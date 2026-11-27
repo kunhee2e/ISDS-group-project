@@ -1,0 +1,4 @@
+"Predictor","Increase","Effect","CI_lower","CI_upper","p_value","Std_coef"
+"ASB","+1 percentage point",-0.85,-0.91,-0.8,"< 0.001",-0.87
+"Participation","+1 percentage point",0.19,0.07,0.3,"0.001",0.08
+"Hospital","+100 admissions per 100,000 residents",-0.12,-0.22,-0.02,"0.020",-0.07
