@@ -12,5 +12,6 @@ MATH42715 Introduction to Statistics for Data Science, Durham University.
 - `QA/` data checks (Team A)
 - `Templates/` shared EDA template and master script
 - `Team_Outputs/TeamB–E/` each part's scripts, figures and tables
+- `Report/` Appendix A code from the final report (run from the project root)
 
 Documents (notes, reports, handovers) are kept on Teams, not here.

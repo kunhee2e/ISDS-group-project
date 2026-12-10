@@ -1,5 +1,5 @@
 # ISDS Group Mini-Project 2026 — Master Analysis Script
-# Team A: Jewoo Lee | Updated 25 November 2026
+# Kunhee Park, Jewoo Lee | Updated 10 December 2026
 # Open the project's .Rproj file, then run this script from the project root.
 
 # STEP 1 — Shared data (Team A)
@@ -38,6 +38,9 @@ source(
   local = new.env()
 )
 
-# STEP 6 — Final check
+# STEP 6 — Report: Appendix A code (reproduces every number in Sections 1-3)
+source("Report/report_appendix_code.R", local = new.env())
+
+# STEP 7 — Final check
 stopifnot(nobs(final_model) == 288L)   # Model C
 cat("Master script run finished.\n")
