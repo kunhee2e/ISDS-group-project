@@ -1,17 +1,83 @@
-# ISDS Group Mini-Project 2026 (Group 6)
+# Where Should Durham City Focus to Raise Residents' Satisfaction?
 
-MATH42715 Introduction to Statistics for Data Science, Durham University.
+Group 6 mini-project for *Introduction to Statistics for Data Science* (MATH42715), Durham University, 2026.
 
-## How to run
-1. Open `ISDS_MiniProj.Rproj` in RStudio.
-2. Install packages once: `install.packages(c("ggplot2", "car"))`
-3. Run `Templates/master_analysis.R`.
+Using government data on 318 English local authorities, we asked which local indicators are most strongly associated with the share of residents who are satisfied with their area, and what that suggests for Durham City, which is not in the data.
 
-## Structure
-- `Data/` original and cleaned data (read-only)
-- `QA/` data checks (Team A)
-- `Templates/` shared EDA template and master script
-- `Team_Outputs/TeamB–E/` each part's scripts, figures and tables
-- `Report/` Appendix A code from the final report (run from the project root)
+## Key findings
 
-Documents (notes, reports, handovers) are kept on Teams, not here.
+| Indicator | Typical difference in satisfaction* | Evidence |
+|---|---|---|
+| Perceived anti-social behaviour | About 9 points lower | Strong, consistent in every check |
+| Civic participation | About 0.8 points higher | Moderate, small but consistent |
+| Alcohol-related hospital admissions | About 0.7 points lower | Weak, depends on one authority |
+
+*Between an authority a quarter of the way up the range of each indicator and one three-quarters of the way up, with the other two held fixed.
+
+- Final model: `Overall ~ ASB + Hospital + Participation`, N = 288, adjusted R² = 0.842.
+- Crime, litter, belonging, residents' confidence in police and council, CO₂ reduction and climate adaptation added little once these three were known.
+- The results are associations between areas at one point in time, not causal effects.
+
+## Method in brief
+
+1. **Data checks.** Ranges, missing values (21 cells in 19 authorities) and 1.5 × IQR outlier screening. No values were changed and all flagged values were kept.
+2. **Sample.** Complete cases (N = 299), then County Councils removed because their residents are also counted in their District Councils (N = 288).
+3. **Variables.** Smoking was excluded before modelling because its values repeat across wider service areas (for example, Hampshire County Council and 11 of its District Councils all share 725).
+4. **Model selection.** Multiple linear regression with backward elimination by partial F-tests at the 5% level, from nine candidate predictors.
+5. **Diagnostics.** Residual plots, Breusch–Pagan test with HC3 robust standard errors, Shapiro–Wilk test, VIFs, Cook's distance and a refit without the most influential authority (Tower Hamlets).
+6. **Robustness.** The same analysis at each earlier data step (Models A and B, which keep Smoking).
+
+## Repository structure
+
+```
+ISDS-group-project/
+├── Data/
+│   ├── Project2026data.csv          original data (318 authorities, 12 variables)
+│   └── data_clean.csv               working copy used by the team scripts (identical values)
+├── QA/                              data checks: missing values, ranges, outlier flags
+├── Templates/
+│   ├── master_analysis.R            runs the whole analysis in order
+│   └── B_C_template.R               shared template for the exploratory analysis
+├── Team_Outputs/
+│   ├── TeamB/                       exploratory analysis: safety and health indicators
+│   ├── TeamC/                       exploratory analysis: satisfaction and community indicators
+│   ├── TeamD/                       regression: model selection and Models A, B and C
+│   └── TeamE/                       regression diagnostics
+│       (each with Scripts/ and Outputs/Figures, Outputs/Tables)
+└── Report/
+    └── report_appendix_code.R       Appendix A of the report: reproduces every number in it
+```
+
+The work was split into five parts (A to E), which is why the folders are named by team.
+
+| Part | Content | Lead |
+|---|---|---|
+| A | Data checks and master script | Jewoo Lee |
+| B | Exploratory analysis: SACR, Litter, Hospital, ASU, ASB | Yan Lin |
+| C | Exploratory analysis: Overall, Belonging, Participation, C02, Stage, Smoking | HaoXuan Li |
+| D | Regression modelling and model comparison | Kunhee Park |
+| E | Residual diagnostics and influence checks | Yuanyuan Wang |
+
+## How to reproduce
+
+Requires R (tested with R 4.3 and later) and RStudio.
+
+1. Open `ISDS_MiniProj.Rproj` so that the working directory is the project root.
+2. Install the packages once:
+   ```r
+   install.packages(c("ggplot2", "car", "lmtest", "sandwich"))
+   ```
+3. Run `Templates/master_analysis.R`. It runs every part in order, saves the figures and tables under `Team_Outputs/`, and ends with `Master script run finished.`
+
+To reproduce only the numbers in the report, run `Report/report_appendix_code.R` on its own. It reads the original CSV and does not write any files.
+
+## Data notes
+
+- Source: data.gov.uk, as provided for the module.
+- `Hospital` and `Smoking` are counts per 100,000 residents (corrected by the module leader; the original instructions said per 10,000).
+- `Stage` takes the values 0 to 3 in the data and is treated as a categorical variable.
+- `C02` is a percentage change, so negative values are valid.
+
+## Team
+
+Kunhee Park, Jewoo Lee, Yan Lin, HaoXuan Li and Yuanyuan Wang (Group 6). Working documents were shared on Microsoft Teams and are not included here.
