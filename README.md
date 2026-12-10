@@ -55,7 +55,7 @@ The work was split into five parts (A to E), which is why the folders are named 
 | A | Data checks and master script | Jewoo Lee |
 | B | Exploratory analysis: SACR, Litter, Hospital, ASU, ASB | Yan Lin |
 | C | Exploratory analysis: Overall, Belonging, Participation, C02, Stage, Smoking | HaoXuan Li |
-| D | Regression modelling and model comparison | Kunhee Park |
+| D | Regression modelling, model comparison and master script | Kunhee Park |
 | E | Residual diagnostics and influence checks | Yuanyuan Wang |
 
 ## How to reproduce
