@@ -64,11 +64,13 @@ backward(cand, A); backward(cand, M)           # Models A and B keep Smoking (Ta
 fm <- lm(Overall ~ ASB + Hospital + Participation, data = M)    # final model
 
 # Final model (Table 6)
-summary(fm); confint(fm); sd(M$Overall)        # adj. R2 0.842, sigma 2.93, SD 7.36
+summary(fm); sd(M$Overall)                     # adj. R2 0.842, sigma 2.93, SD 7.36
+se3 <- sqrt(diag(vcovHC(fm, type = "HC3")))    # White's (HC3) robust standard errors
+ci3 <- coef(fm) + outer(se3, c(-1, 1)) * qt(0.975, df.residual(fm)); ci3   # HC3 95% CIs
 anova(fm, full)                                # joint test of removed terms
 iq <- sapply(M[c("ASB", "Hospital", "Participation")], quantile, c(.25, .75))
 iq; coef(fm)[-1] * (iq[2, ] - iq[1, ])         # typical differences (Figure 3)
-confint(fm)[-1, ] * (iq[2, ] - iq[1, ])        # their 95% intervals
+ci3[-1, ] * (iq[2, ] - iq[1, ])                # their HC3 95% intervals
 
 # Diagnostics (Figure 4)
 par(mfrow = c(2, 2)); plot(fm, which = 1:4)
@@ -83,12 +85,14 @@ anova(fm, update(fm, . ~ . + Type))            # authority type adds nothing
 
 # Sensitivity and robustness (Table 7)
 check <- function(m) { d <- m$model; d[] <- lapply(d, function(x) c(scale(x)))
-  p <- summary(m)$coefficients[, 4]
+  p <- summary(m)$coefficients[, 4]; h <- coeftest(m, vcov = vcovHC(m, type = "HC3"))[, 4]
   c(round(coef(lm(formula(m), data = d))[-1], 2), p_Hospital = round(p[["Hospital"]], 3),
-    p_Participation = round(p[["Participation"]], 3), adj_R2 = round(summary(m)$adj.r.squared, 3)) }
+    HC3_Hospital = round(h[["Hospital"]], 3), p_Participation = round(p[["Participation"]], 3),
+    HC3_Participation = round(h[["Participation"]], 3), adj_R2 = round(summary(m)$adj.r.squared, 3)) }
 f4 <- Overall ~ ASB + Hospital + Participation + Smoking
 check(lm(f4, data = A)); check(lm(f4, data = M)); check(fm)    # A, B, Final
 check(update(fm, data = M[M$Authority != "Tower Hamlets LB", ]))   # without TH
-summary(lm(f4, data = A))$coefficients["Smoking", 4]           # 0.031
-summary(lm(f4, data = M))$coefficients["Smoking", 4]           # 0.032
+sapply(list(A = A, B = M), function(d) { m <- lm(f4, data = d)   # Smoking in Models A and B
+  c(p = summary(m)$coefficients["Smoking", 4],                     # 0.031, 0.032
+    HC3 = coeftest(m, vcov = vcovHC(m, type = "HC3"))["Smoking", 4]) })   # 0.056, 0.054
 coef(update(fm, data = M[M$Authority != "Tower Hamlets LB", ]))  # -0.880, 0.152
