@@ -45,11 +45,13 @@ sum(complete.cases(df[c("ASB", "Hospital", "Participation", "Overall")]) &
 round(cor(M[, c("ASB", "SACR", "Belonging", "Hospital")]), 2)   # 0.72, -0.63, 0.56
 aggregate(cbind(ASB, Overall) ~ Type, data = M, FUN = mean)     # Section 2.2
 
-# Backward elimination with partial F-tests
-backward <- function(vars, data) {
+# Backward elimination with partial F-tests (hc3 = TRUE uses HC3 robust Wald tests instead)
+backward <- function(vars, data, hc3 = FALSE) {
   cur <- lm(reformulate(vars, "Overall"), data = data)
   repeat {
     tests <- drop1(cur, test = "F")[-1, ]
+    if (hc3) tests[, "Pr(>F)"] <- sapply(rownames(tests), function(v) waldtest(lm(update(formula(cur),
+      paste(". ~ . -", v)), data = data), cur, vcov = function(z) vcovHC(z, type = "HC3"))[2, 4])
     worst <- which.max(tests[, "Pr(>F)"])
     if (tests[worst, "Pr(>F)"] < 0.05) return(format(formula(cur)))  # stop: all p < 0.05
     cur <- lm(update(formula(cur), paste(". ~ . -", rownames(tests)[worst])), data = data)
@@ -58,9 +60,10 @@ backward <- function(vars, data) {
   }
 }
 full <- lm(reformulate(setdiff(cand, "Smoking"), "Overall"), data = M)
-summary(full)                                  # Table 8: full model
+summary(full)                                  # Table 8: full model (Hospital x 100)
 backward(setdiff(cand, "Smoking"), M)         # Smoking excluded beforehand
 backward(cand, A); backward(cand, M)           # Models A and B keep Smoking (Table 7)
+backward(setdiff(cand, "Smoking"), M, hc3 = TRUE)   # same removals with HC3 tests (Section 3.6)
 fm <- lm(Overall ~ ASB + Hospital + Participation, data = M)    # final model
 
 # Final model (Table 6)
@@ -75,7 +78,7 @@ ci3[-1, ] * (iq[2, ] - iq[1, ])                # their HC3 95% intervals
 # Diagnostics (Figure 4)
 par(mfrow = c(2, 2)); plot(fm, which = 1:4)
 bptest(fm); shapiro.test(resid(fm))            # constant variance, normality
-vif(fm); avPlots(fm)                           # VIF; Appendix Figure 7
+vif(fm); avPlots(fm)                           # VIF; Figure 7
 coeftest(fm, vcov = vcovHC(fm, type = "HC3"))  # robust standard errors
 cd <- setNames(cooks.distance(fm), M$Authority)
 head(sort(cd, decreasing = TRUE), 3)           # Tower Hamlets 0.34
