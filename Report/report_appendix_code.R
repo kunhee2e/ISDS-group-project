@@ -39,7 +39,7 @@ cand <- c("SACR", "Litter", "Hospital", "Smoking", "C02", "Stage", "ASU",
           "ASB", "Participation", "Belonging")
 complete <- complete.cases(df[, c(cand, "Overall")])
 A <- df[complete, ]; A$Stage <- factor(A$Stage)          # 299 rows (Model A)
-M <- A[A$Type != "CC", ]                                  # 288 rows
+M <- A[A$Type != "CC", ]; c(nrow(A), nrow(M))             # 299 and 288 rows
 sum(complete.cases(df[c("ASB", "Hospital", "Participation", "Overall")]) &
     df$Type != "CC")                           # 289: Reigate and Banstead DC (kept out)
 round(cor(M[, c("ASB", "SACR", "Belonging", "Hospital")]), 2)   # 0.72, -0.63, 0.56
