@@ -8,11 +8,11 @@ Using government data on 318 English local authorities, we asked which local ind
 
 | Indicator | Typical difference in satisfaction* | Evidence |
 |---|---|---|
-| Perceived anti-social behaviour | About 9 points lower | Strong, consistent in every check |
-| Civic participation | About 0.8 points higher | Moderate, small but consistent |
-| Alcohol-related hospital admissions | About 0.7 points lower | Weak, depends on one authority |
+| Perceived anti-social behaviour | About 9 percentage points lower | Strong, consistent in every check |
+| Civic participation | About 0.8 percentage points higher | Moderate, small but consistent |
+| Alcohol-related hospital admissions | About 0.7 percentage points lower | Weak, sensitive to one authority |
 
-*Between an authority a quarter of the way up the range of each indicator and one three-quarters of the way up, with the other two held fixed.
+*Between an authority ranked a quarter of the way up each indicator and one ranked three-quarters of the way up (lower and upper quartiles of the model sample), with the other two indicators held fixed.
 
 - Final model: `Overall ~ ASB + Hospital + Participation`, N = 288, adjusted R² = 0.842.
 - Crime, litter, belonging, residents' confidence in police and council, CO₂ reduction and climate adaptation added little once these three were known.
@@ -21,9 +21,9 @@ Using government data on 318 English local authorities, we asked which local ind
 ## Method in brief
 
 1. **Data checks.** Ranges, missing values (21 cells in 19 authorities) and 1.5 × IQR outlier screening. No values were changed and all flagged values were kept.
-2. **Sample.** Complete cases (N = 299), then County Councils removed because their residents are also counted in their District Councils (N = 288).
+2. **Sample.** Complete cases (N = 299), then County Councils removed because some or all of their District Councils also appear in the data, so the same residents would be counted twice (N = 288).
 3. **Variables.** Smoking was excluded before modelling because its values repeat across wider service areas (for example, Hampshire County Council and 11 of its District Councils all share 725).
-4. **Model selection.** Multiple linear regression with backward elimination by partial F-tests at the 5% level, from nine candidate predictors.
+4. **Model selection.** Multiple linear regression with backward elimination by partial F-tests at the 5% level, from nine candidate predictors, repeated with HC3 robust tests (same result).
 5. **Diagnostics.** Residual plots, Breusch–Pagan test with HC3 robust standard errors, Shapiro–Wilk test, VIFs, Cook's distance and a refit without the most influential authority (Tower Hamlets).
 6. **Robustness.** The same analysis at each earlier data step (Models A and B, which keep Smoking).
 
@@ -45,7 +45,9 @@ ISDS-group-project/
 │   └── TeamE/                       regression diagnostics
 │       (each with Scripts/ and Outputs/Figures, Outputs/Tables)
 └── Report/
-    └── report_appendix_code.R       Appendix A of the report: reproduces every number in it
+    ├── report_appendix_code.R       Appendix A of the report: reproduces every number in it
+    ├── report_figures.R             draws Figures 1–7 of the report
+    └── figures/                     the report figures (PDF)
 ```
 
 The work was split into five parts (A to E), which is why the folders are named by team.
@@ -67,14 +69,14 @@ Requires R (tested with R 4.3 and later) and RStudio.
    ```r
    install.packages(c("ggplot2", "car", "lmtest", "sandwich"))
    ```
-3. Run `Templates/master_analysis.R`. It runs every part in order, saves the figures and tables under `Team_Outputs/`, and ends with `Master script run finished.`
+3. Run `Templates/master_analysis.R`. It runs every part in order, from the data checks to the report figures, saves the team figures and tables under `Team_Outputs/` and the report figures under `Report/figures/`, and ends with `Master script run finished.`
 
-To reproduce only the numbers in the report, run `Report/report_appendix_code.R` on its own. It reads the original CSV and does not write any files.
+To reproduce only the numbers in the report, run `Report/report_appendix_code.R` on its own. It is identical to Appendix A of the report except for the data path, reads the original CSV and does not write any files. `Report/report_figures.R` redraws the report figures on its own.
 
 ## Data notes
 
 - Source: data.gov.uk, as provided for the module.
-- `Hospital` and `Smoking` are counts per 100,000 residents (corrected by the module leader; the original instructions said per 10,000).
+- `Hospital` and `Smoking` are per 100,000 residents (corrected by the module leader; the original instructions said per 10,000).
 - `Stage` takes the values 0 to 3 in the data and is treated as a categorical variable.
 - `C02` is a percentage change, so negative values are valid.
 

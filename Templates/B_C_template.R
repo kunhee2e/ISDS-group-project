@@ -62,8 +62,8 @@ dir.create(tabledir, recursive = TRUE, showWarnings = FALSE)
 variable_labels <- c(
   SACR = "Serious acquisitive crimes per 1,000 people",
   Litter = "Residents reporting serious litter problems (%)",
-  Hospital = "Alcohol-related admissions per 10,000 residents",
-  Smoking = "Four-week quitters per 10,000 smokers",
+  Hospital = "Alcohol-related admissions per 100,000 residents",
+  Smoking = "Four-week quitters per 100,000 residents",
   C02 = "CO2 usage reduction over five years (%)",
   ASU = "Authorities understand ASB concerns (%)",
   ASB = "Residents perceiving high ASB (%)",

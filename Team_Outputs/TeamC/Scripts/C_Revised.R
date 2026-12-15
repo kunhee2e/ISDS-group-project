@@ -56,7 +56,7 @@ cat("Output directory:", normalizePath(outdir), "\n")
 varsC <- c("Smoking", "C02", "Participation", "Belonging", "Overall")
 predsC <- c("Smoking", "C02", "Participation", "Belonging")
 labsC <- c(
-  Smoking = "Four-week quitters per 10,000 smokers",
+  Smoking = "Four-week quitters per 100,000 residents",
   C02 = "CO2 usage reduction over five years (%)",
   Participation = "Civic participation (%)",
   Belonging = "Strong local belonging (%)",

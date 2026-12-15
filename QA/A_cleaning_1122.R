@@ -279,8 +279,8 @@ length(unique(flagged_data$Authority))
 # Check consistency between the two tables
 sum(iqr_summary$Flagged) == nrow(flagged_data)
 
-# Inspect all flagged observations
-View(flagged_data)
+# Inspect all flagged observations (only when run interactively)
+if (interactive()) View(flagged_data)
 
 
 # 4.6 Export the review table for Team E

@@ -1,5 +1,5 @@
 # ISDS Group 6: annotated analysis code (reproduces every number in Sections 1-3)
-# Run from the project root (open ISDS_MiniProj.Rproj); same code as Appendix A of the report
+# Run from the project root (open ISDS_MiniProj.Rproj); identical to Appendix A except for the data path
 library(car)        # vif(), avPlots()
 library(lmtest)     # bptest(), coeftest()
 library(sandwich)   # vcovHC() for HC3 robust standard errors
@@ -83,7 +83,7 @@ coeftest(fm, vcov = vcovHC(fm, type = "HC3"))  # robust standard errors
 cd <- setNames(cooks.distance(fm), M$Authority)
 head(sort(cd, decreasing = TRUE), 3)           # Tower Hamlets 0.34
 th <- which.max(cd); c(rstudent = rstudent(fm)[[th]], leverage = hatvalues(fm)[[th]])   # 3.56, 0.10
-sum(abs(rstudent(fm)) > 3)                     # only one above 3
+rs <- setNames(rstudent(fm), M$Authority); head(rs[order(-abs(rs))], 2); sum(abs(rs) > 3)  # 1 above 3
 ft <- update(fm, . ~ . + Type); anova(fm, ft); waldtest(fm, ft, vcov = hc3, test = "F")  # type
 
 # Sensitivity and robustness (Table 7)

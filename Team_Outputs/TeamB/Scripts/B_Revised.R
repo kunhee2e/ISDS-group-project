@@ -43,7 +43,7 @@ labsB <- c(
   Litter = "Residents reporting serious litter problems (%)",
   ASB = "Residents perceiving high ASB (%)",
   ASU = "Authorities understand ASB concerns (%)",
-  Hospital = "Alcohol-related admissions per 10,000 residents"
+  Hospital = "Alcohol-related admissions per 100,000 residents"
 )
 
 save_figure <- function(plot_object, kind, variable) {
