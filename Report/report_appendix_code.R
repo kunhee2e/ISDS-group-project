@@ -68,9 +68,9 @@ fm <- lm(Overall ~ ASB + Hospital + Participation, data = M)    # final model
 
 # Final model (Table 6)
 summary(fm); sd(M$Overall)                     # adj. R2 0.842, sigma 2.93, SD 7.36
-se3 <- sqrt(diag(vcovHC(fm, type = "HC3")))    # White's (HC3) robust standard errors
+hc3 <- function(x) vcovHC(x, type = "HC3"); se3 <- sqrt(diag(hc3(fm)))   # White's (HC3) SEs
 ci3 <- coef(fm) + outer(se3, c(-1, 1)) * qt(0.975, df.residual(fm)); ci3   # HC3 95% CIs
-anova(fm, full)                                # joint test of removed terms
+anova(fm, full); waldtest(fm, full, vcov = hc3, test = "F")   # joint test; HC3 F 1.39, p 0.199
 iq <- sapply(M[c("ASB", "Hospital", "Participation")], quantile, c(.25, .75))
 iq; coef(fm)[-1] * (iq[2, ] - iq[1, ])         # typical differences (Figure 3)
 ci3[-1, ] * (iq[2, ] - iq[1, ])                # their HC3 95% intervals
@@ -84,7 +84,7 @@ cd <- setNames(cooks.distance(fm), M$Authority)
 head(sort(cd, decreasing = TRUE), 3)           # Tower Hamlets 0.34
 th <- which.max(cd); c(rstudent = rstudent(fm)[[th]], leverage = hatvalues(fm)[[th]])   # 3.56, 0.10
 sum(abs(rstudent(fm)) > 3)                     # only one above 3
-anova(fm, update(fm, . ~ . + Type))            # authority type adds nothing
+ft <- update(fm, . ~ . + Type); anova(fm, ft); waldtest(fm, ft, vcov = hc3, test = "F")  # type
 
 # Sensitivity and robustness (Table 7)
 check <- function(m) { d <- m$model; d[] <- lapply(d, function(x) c(scale(x)))
