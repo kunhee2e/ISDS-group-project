@@ -27,7 +27,7 @@ legend("topright", c("One local authority (288 in total)", hy("Straight-line tre
 dev.off()
 
 # Figure 3: typical-difference effects with 95% CI (Sections 2.2 to 2.4)
-library(sandwich); se3 <- sqrt(diag(vcovHC(fm, type = "HC3")))   # White's (HC3) robust SEs
+library(sandwich); se3 <- sqrt(diag(vcovHC(fm, type = "HC3")))   # HC3 robust SEs
 ci <- (coef(fm) + outer(se3, c(-1, 1)) * qt(0.975, df.residual(fm)))[-1, ]
 iq <- sapply(M[, c("ASB", "Hospital", "Participation")], IQR)
 q <- sapply(M[, c("ASB", "Hospital", "Participation")], quantile, c(.25, .75))   # lower and upper quartiles

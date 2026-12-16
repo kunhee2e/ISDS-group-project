@@ -69,7 +69,7 @@ fm <- lm(Overall ~ ASB + Hospital + Participation, data = M)    # final model
 # Final model (Table 6)
 summary(fm); sd(M$Overall)                     # adj. R2 0.842, sigma 2.93, SD 7.36
 summary(lm(Overall ~ ASB, data = M))$r.squared   # 0.832 with ASB alone (Section 3.5)
-hc3 <- function(x) vcovHC(x, type = "HC3"); se3 <- sqrt(diag(hc3(fm)))   # White's (HC3) SEs
+hc3 <- function(x) vcovHC(x, type = "HC3"); se3 <- sqrt(diag(hc3(fm)))   # HC3 robust SEs
 ci3 <- coef(fm) + outer(se3, c(-1, 1)) * qt(0.975, df.residual(fm)); ci3   # HC3 95% CIs
 anova(fm, full); waldtest(fm, full, vcov = hc3, test = "F")   # joint test; HC3 F 1.39, p 0.199
 iq <- sapply(M[c("ASB", "Hospital", "Participation")], quantile, c(.25, .75))
