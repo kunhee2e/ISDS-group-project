@@ -4,6 +4,8 @@ Group 6 mini-project for *Introduction to Statistics for Data Science* (MATH4271
 
 Using government data on 318 English local authorities, we asked which local indicators are most strongly associated with the share of residents who are satisfied with their area, and what that suggests for Durham City, which is not in the data.
 
+The full report is [`Report/Group6_ISDS_Mini_Project_Report.pdf`](Report/Group6_ISDS_Mini_Project_Report.pdf). The statement of contributions is at the end of this README.
+
 ## Key findings
 
 | Indicator | Typical difference in satisfaction* | Evidence |
@@ -45,6 +47,8 @@ ISDS-group-project/
 │   └── TeamE/                       regression diagnostics
 │       (each with Scripts/ and Outputs/Figures, Outputs/Tables)
 └── Report/
+    ├── Group6_ISDS_Mini_Project_Report.pdf   the report, without the statement of contributions
+    ├── main.tex                     LaTeX source of the report
     ├── report_appendix_code.R       Appendix A of the report: reproduces every number in it
     ├── report_figures.R             draws Figures 1–7 of the report
     └── figures/                     the report figures (PDF)
@@ -71,7 +75,7 @@ Requires R (tested with R 4.3 and later) and RStudio.
    ```
 3. Run `Templates/master_analysis.R`. It runs every part in order, from the data checks to the report figures, saves the team figures and tables under `Team_Outputs/` and the report figures under `Report/figures/`, and ends with `Master script run finished.`
 
-To reproduce only the numbers in the report, run `Report/report_appendix_code.R` on its own. It is identical to Appendix A of the report except for the data path, reads the original CSV and does not write any files. `Report/report_figures.R` redraws the report figures on its own.
+To reproduce only the numbers in the report, run `Report/report_appendix_code.R` on its own. It is identical to Appendix A of the report except for the data path, reads the original CSV and does not write any files. `Report/report_figures.R` redraws the report figures on its own. To rebuild the report PDF, run `pdflatex main.tex` twice inside `Report/` (this needs a LaTeX installation).
 
 ## Data notes
 
@@ -80,6 +84,20 @@ To reproduce only the numbers in the report, run `Report/report_appendix_code.R`
 - `Stage` takes the values 0 to 3 in the data and is treated as a categorical variable.
 - `C02` is a percentage change, so negative values are valid.
 
-## Team
+## Team and contributions
 
-Kunhee Park, Jewoo Lee, Yan Lin, HaoXuan Li and Yuanyuan Wang (Group 6). Working documents were shared on Microsoft Teams and are not included here.
+Kunhee Park, Jewoo Lee, Yan Lin, HaoXuan Li and Yuanyuan Wang (Group 6). Working documents were shared on Microsoft Teams and are not included here. In the submitted report, the statement below was Section 5.
+
+Roles are described using the CRediT contributor roles, as set out in the Workshop 3 guidance. All members shared Conceptualisation equally.
+
+Kunhee Park: Methodology and Formal Analysis (lead – sample rules, variable exclusion, regression modelling, backward elimination and sensitivity analysis), Software (equal lead – shared GitHub repository and reproducible appendix code), Validation (support – reproducibility checks), Visualisation (lead – report figures and tables), Project Administration (lead – workflow, feedback coordination and video assembly), Writing – Original Draft Preparation and Writing – Review and Editing (lead – full report draft, revision after group feedback and submission).
+
+Jewoo Lee: Data Curation (lead – data quality checks, missing values, outliers, County–District overlap and repeated Smoking values), Software (equal lead – master script), Validation (equal lead – sensitivity comparisons and verification of the final analysis), Writing – Original Draft Preparation and Writing – Review and Editing (support – earlier draft and detailed review).
+
+Yan Lin: Formal Analysis (lead – exploratory analysis of SACR, Litter, Hospital, ASU and ASB), Visualisation (lead – descriptive plots of these indicators), Writing – Review and Editing (support – review of the draft).
+
+HaoXuan Li: Formal Analysis (lead – exploratory analysis of Overall, Belonging, Participation, C02, Stage and Smoking), Visualisation (lead – distribution plots of these indicators), Writing – Review and Editing (support – review of the draft).
+
+Yuanyuan Wang: Validation (equal lead – residual diagnostics, assumption checks and influence analysis), Visualisation (lead – diagnostic plots), Writing – Review and Editing (support – review of the draft).
+
+All members contributed to interpreting the results, choosing the final model and preparing the video presentation.

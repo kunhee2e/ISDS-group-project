@@ -1,0 +1,502 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{url}
+\usepackage[titles]{tocloft}
+\usepackage{hyperref}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{0pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\setlength{\footskip}{34pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small Introduction to Statistics for Data Science}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\small\begin{tabular}[b]{@{}r@{}}Mini-Project Report\\Group 6\end{tabular}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[L]{\small Introduction to Statistics for Data Science}\fancyfoot[C]{\small\thepage}\fancyfoot[R]{\small\begin{tabular}[b]{@{}r@{}}Mini-Project Report\\Group 6\end{tabular}}}
+\lstset{language=R, basicstyle=\ttfamily\scriptsize, columns=fullflexible,
+  keepspaces=true, commentstyle=\color{gray}\upshape, keywordstyle=\color{blue!60!black},
+  stringstyle=\color{teal!70!black}, frame=single, rulecolor=\color{gray!40},
+  breaklines=true, showstringspaces=false, aboveskip=4pt, belowskip=4pt, upquote=true}
+\begin{document}
+\pagenumbering{gobble}
+\begin{center}
+\vspace*{0.4cm}
+{\LARGE\bfseries Where Should Durham City Focus to Raise\\[3pt] Residents' Satisfaction?\par}\vspace{6pt}
+{\large Evidence from 318 English local authorities\par}\vspace{12pt}
+{\large Mini-Project Report\par}\vspace{6pt}
+{\large Introduction to Statistics for Data Science, Durham University\par}
+\vspace{10pt}{\large\bfseries Group 6\par}
+\end{center}
+\vspace{0.3cm}
+\begingroup
+\renewcommand{\contentsname}{\large Contents}
+\setlength{\cftbeforesecskip}{9pt}
+\setlength{\cftbeforesubsecskip}{4.5pt}
+\tableofcontents
+\endgroup
+\clearpage
+\pagenumbering{arabic}\setcounter{page}{1}
+\section{Executive Summary}
+
+Durham City officials want more residents to say they are satisfied living in their local area. To help them decide where to focus, we studied government data (data.gov.uk) on 318 English local authorities. Durham City is not among them, so we looked at which local indicators go hand in hand with satisfaction elsewhere. We looked at the indicators together rather than one at a time, so each main finding takes the other main indicators into account.
+
+\textbf{What we found}
+
+\begin{itemize}
+\item Satisfaction varies widely, from 56\% to 94\% of residents depending on the area.
+\item Perceived anti-social behaviour is by far the strongest signal. Where more residents say anti-social behaviour in their area is high, far fewer are satisfied. Take two areas with similar civic participation and alcohol-related hospital admissions, one where 13\% of residents see anti-social behaviour as high and one where 24\% do. Satisfaction in the second is about 9 percentage points lower. This held in every version of the analysis we tried.
+\item Civic participation has a smaller but consistent positive link. Areas where more residents take part in local civic life are slightly more satisfied, by about 0.8 percentage points between a typical lower- and higher-participation area.
+\item Alcohol-related hospital admissions have a small negative link, but it is uncertain. It weakens when one unusual area, Tower Hamlets, is set aside.
+\item Other indicators added little once these were known. These were crime rate, litter, sense of belonging, residents' confidence that police and council understand their concerns, CO\textsubscript{2} reduction and climate adaptation. Some, such as crime and belonging, are clearly linked to satisfaction on their own, but largely because they move together with perceived anti-social behaviour. Smoking-cessation figures were not used, because they appear to have been recorded for wider health areas rather than for each council.
+\end{itemize}
+
+\textbf{Our recommended priorities for Durham City}
+
+\begin{itemize}
+\item The first priority is residents' perception of anti-social behaviour. Of everything in the data, this is most closely tied to satisfaction.
+\item The second priority is civic participation. The link is much smaller, but it is positive and stable.
+\item Alcohol-related hospital admissions are a lower priority. They are worth keeping in view, but this evidence alone does not justify making them a main focus.
+\item Measure these indicators for Durham itself, alongside satisfaction, to check whether the pattern seen across England holds locally.
+\end{itemize}
+
+These findings have limits. We compared different areas at a single point in time, so the results show where satisfaction tends to be higher, not what would happen if Durham changed one indicator. Perceived anti-social behaviour and satisfaction also come from the same residents' survey, which may make the link between them look stronger than it is.
+
+
+\clearpage
+\section{Findings}
+
+\subsection{Overall Satisfaction Across Authorities}
+
+Across the 318 authorities, the average authority had 80.9\% of residents satisfied with their local area. The spread is wide (Figure 1). In one authority in ten, fewer than 71\% were satisfied, while in another one in ten, more than 89\% were. The low end stretches further than the high end. This variation is what we set out to explain.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.72\textwidth]{figures/fig0_overall_hist.pdf}
+\caption{Share of residents satisfied with their area, across all 318 local authorities.}
+\end{figure}
+
+To find which indicators matter most, we compared 288 authorities with complete information that did not overlap with one another. Section 3 explains which areas were left out and why. We used a statistical model that considers several indicators at once. This lets us describe each link while the others are held the same. The final model uses three indicators and accounts for 84\% of the differences in satisfaction between these areas. The model's estimates typically differ from the actual figures by about 3 percentage points.
+
+\subsection{Perceived Anti-Social Behaviour (ASB)}
+
+ASB is the share of residents who say anti-social behaviour in their area is high. It is by far the strongest signal in the data (Figure 2). With the other two indicators held the same, each 10 percentage points more residents perceiving high ASB goes with about 8.5 percentage points lower satisfaction, with a plausible range of 7.8 to 9.3. Between a typical lower-ASB area at 13.4\% and a typical higher one at 24.0\%, that is about 9 percentage points (Figure 3).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.72\textwidth]{figures/fig1_asb_overall.pdf}
+\caption{Perceived anti-social behaviour and satisfaction across the 288 authorities used in the model. Each point is one authority, and the line is a simple trend that ignores the other indicators.}
+\end{figure}
+
+Two further points matter for Durham. The link is about perception rather than recorded crime. The rate of serious acquisitive crime, such as burglary and robbery, is also linked to satisfaction on its own. Once ASB is taken into account, however, crime adds little further information. In these data, how residents experience their area is more closely linked to satisfaction than the crime figures. This is consistent with research showing that residents' perceptions of crime are linked to lower neighbourhood satisfaction (Hipp, 2010).
+
+Nor is it simply a big-city effect. London boroughs and metropolitan districts have, on average, more ASB and lower satisfaction than district councils. Once the three indicators are taken into account, however, these types of area show no clear difference from what the model expects (Figure 6). So the link does not simply reflect the type of authority, although other differences between urban and rural places may still play a part.
+
+\subsection{Civic Participation}
+
+Civic participation is the share of residents who take part in some form of local civic activity. On its own, its link with satisfaction is positive but weak. It stays positive once ASB is allowed for (Figure 7), although it becomes smaller. Each extra percentage point of participation goes with about 0.2 percentage points higher satisfaction. Between a typical lower-participation area at 11.7\% and a typical higher one at 15.7\%, that is about 0.8 percentage points (Figure 3). The link is much smaller than for ASB, but it stayed positive in every version of the analysis.
+
+\subsection{Alcohol-Related Hospital Admissions}
+
+On its own, the admission rate is clearly linked to lower satisfaction, but largely because areas with more admissions also tend to report more ASB. With the other two indicators held the same, areas with more admissions have only slightly lower satisfaction. The difference is about 0.7 percentage points (Figure 3) between a typical lower-admission area at 1,216 per 100,000 and a typical higher one at 1,816 per 100,000. This is the least secure of the three links. When Tower Hamlets, the most unusual area in the data, is left out, the evidence weakens. Admission rates may also reflect wider differences in population health and in the use of health services, rather than one clear local issue. We therefore give this indicator less weight.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\textwidth]{figures/fig2_effects.pdf}
+\caption{Difference in satisfaction between an area ranked a quarter of the way up and one ranked three-quarters of the way up on each indicator, with the other two held the same. Horizontal lines show the plausible range, which is the 95\% confidence interval based on robust standard errors.}
+\end{figure}
+
+\subsection{ASU and Other Indicators}
+
+ASU is the share of residents who believe the police and council understand their concerns about anti-social behaviour. Although it concerns the same issue as ASB, it showed almost no link with satisfaction, even before allowing for other indicators. City of London, which had an unusually high ASU value, did not change this. ASU records belief, not what the police and council actually do, so this does not mean their responsiveness is unimportant. It does mean that, in these data, how much ASB residents perceive is far more closely linked to satisfaction than whether they feel it is understood.
+
+Sense of belonging is clearly higher where satisfaction is higher. However, it largely overlaps with ASB, and after allowing for the three indicators above, it added only a borderline amount. Litter, CO\textsubscript{2} reduction and the stage of climate-change planning showed little or no link once the main indicators were included.
+
+\subsection{Implications for Durham City}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{p{1.3cm}p{4.0cm}p{3.9cm}p{4.9cm}}
+\toprule
+Priority & Indicator & Typical difference\newline between areas & Strength of evidence \\
+\midrule
+First & Perceived anti-social\newline behaviour & About 9 percentage points\newline lower satisfaction & Strong and consistent\newline in every check \\
+Second & Civic participation & About 0.8 percentage\newline points higher & Moderate, small but consistent \\
+Lower & Alcohol-related hospital\newline admissions & About 0.7 percentage\newline points lower & Weak, sensitive to one area \\
+\bottomrule
+\end{tabular}
+\caption{The three indicators in the final model, in order of priority.}
+\end{table}
+
+Table 1 summarises the three indicators in order of priority. Perceived ASB is the clearest starting point, because it is the indicator most closely tied to satisfaction and the link held in every check. Civic participation is a smaller but steady second. Hospital admissions are worth keeping in view, not leading with. Because Durham is not in the data, its own figures for these indicators are the natural next piece of evidence.
+
+\subsection{Limitations}
+
+Several limitations should be kept in mind. ASB and satisfaction come from the same residents' survey, and a generally positive or negative view of the area can affect both answers, so the link between them may be overstated (Podsakoff et al., 2012). We also compared different places at a single moment. This cannot show that reducing ASB would raise satisfaction, and the link could run the other way, since dissatisfied residents may notice more anti-social behaviour.
+
+The data describe whole authorities rather than people, so a pattern across areas need not hold for individual residents, or for Durham specifically. Some areas and one indicator were left out. These were County Councils, three other authorities with missing information, and the smoking indicator, which appeared to be recorded for wider areas rather than for each authority. The results therefore apply most directly to the 288 authorities that remain.
+
+Because we used the same data both to choose the three indicators and to measure their links, the smaller links may look slightly more certain than they are (Berk et al., 2013; Heinze et al., 2018). The model fits some authorities less closely than others, so smaller links, particularly for hospital admissions, should be interpreted cautiously. Nearby areas may also share conditions that the model does not capture. Finally, the data are historical, and local conditions may have changed since they were collected.
+
+
+\clearpage
+\section{Statistical Methodology}
+
+\subsection{Data and Response Variable}
+
+The dataset \texttt{Project2026data.csv}, taken from data.gov.uk (GOV.UK, n.d.), contains 318 English local authorities and 12 variables (Table 2). The response is Overall, the percentage of residents who said yes when asked whether, overall, they were satisfied living in their local area. Authority identifies each row and was not used as a predictor. The other ten variables are candidate predictors. As corrected by the module leader, Hospital and Smoking are counts per 100,000 residents. Stage is an ordinal code whose steps need not be equally spaced, so we treated it as a categorical variable. Only the values 0--3 occur, with frequencies of 35, 138, 134 and 11, as no authority had reached stage 4. We derived authority type from the suffix of each name, giving County Council (CC) 27, District Council (DC) 174, London Borough (LB) 33, Metropolitan District (MD) 36 and Unitary Authority (UA) 48. Descriptive statistics and correlations use all available values of each variable, while the regression uses the fixed sample described in Section 3.2.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Variable & n & Mean & SD & Min & Median & Max & r with Overall \\
+\midrule
+SACR (per 1,000) & 318 & 12.85 & 6.89 & 3.9 & 10.85 & 42.3 & $-$0.64 \\
+Litter (\%) & 301 & 6.02 & 4.35 & 0.0 & 5.00 & 24.0 & $-$0.32 \\
+Hospital (per 100,000) & 316 & 1,510.2 & 415.0 & 784 & 1,415 & 2,856 & $-$0.57 \\
+Smoking (per 100,000) & 318 & 774.6 & 220.5 & 242 & 771.5 & 1,573 & $-$0.39 \\
+C02 (\% reduction) & 316 & 4.22 & 4.51 & $-$14.0 & 4.10 & 45.0 & 0.08 \\
+ASU (\%) & 318 & 24.84 & 3.69 & 17.8 & 24.40 & 53.9 & 0.10 \\
+ASB (\%) & 318 & 18.60 & 7.23 & 5.0 & 17.00 & 47.9 & $-$0.91 \\
+Participation (\%) & 318 & 14.06 & 3.12 & 7.6 & 13.80 & 25.7 & 0.19 \\
+Belonging (\%) & 318 & 59.29 & 6.15 & 42.8 & 59.35 & 75.1 & 0.60 \\
+Overall (\%) & 318 & 80.87 & 7.12 & 56.0 & 82.50 & 94.2 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Summary statistics using all available values for the 318 authorities. SACR is the serious acquisitive crime rate. r is the Pearson correlation with Overall, using pairwise complete observations.}
+\end{table}
+
+\subsection{Data Quality and Sample Construction}
+
+We checked that Litter, ASU, ASB, Participation, Belonging and Overall, which are all shares of residents, lay between 0 and 100, and that Stage was an integer code. C02 is a percentage change, so negative values are valid. No entry was invalid, and the original CSV was used unchanged. There were 21 missing cells across 19 authorities, with 17 in Litter, 2 in Hospital and 2 in C02. The affected authorities were 16 County Councils plus Shropshire UA, Cornwall UA and Reigate and Banstead DC. We did not impute. The regression sample was built in stages (Table 3).
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrl}
+\toprule
+Stage & N & Decision \\
+\midrule
+Original data & 318 & Used for descriptive statistics and correlations \\
+Complete cases & 299 & Rows with all ten candidate predictors and Overall \\
+County Councils removed & 288 & Final regression sample \\
+\bottomrule
+\end{tabular}
+\caption{Construction of the regression sample.}
+\end{table}
+
+We then removed County Councils. Each County Council covers several District Councils, some or all of which also appear in the data. Keeping both would count the same residents twice and give those areas extra weight, so we removed the 11 County Councils left after the complete-case step.
+
+We kept the same 288 rows throughout model selection, so that changes between models reflect the predictors, not the observations. Reigate and Banstead DC was missing only Litter. Once Litter had been eliminated, it could have been added back to fit the final three-predictor model on 289 rows. We kept N = 288 so that the final model is fitted to exactly the sample on which it was selected.
+
+\subsection{Exploratory Analysis and Outliers}
+
+We examined each variable with histograms (Figure 5), boxplots and scatterplots against Overall. Overall is slightly left-skewed, with skewness $-$0.63, mean 80.9\% and median 82.5\%. ASB had by far the strongest correlation with Overall (r = $-$0.91, Table 2), followed by SACR ($-$0.64), Belonging (0.60) and Hospital ($-$0.57). Participation's correlation was weak (0.19). Scatterplots against Overall were approximately linear, with no curvature that called for a transformation. Several predictors were correlated with one another in the model sample. ASB was correlated with SACR (0.72), Belonging ($-$0.63) and Hospital (0.56). We therefore expected some strong simple correlations to add little in a multiple regression.
+
+To screen for outliers, we applied the 1.5 $\times$ IQR rule to each numeric variable (Table 4). Many flagged values were London boroughs. Every flagged value is possible, and most fit the authority's other characteristics, such as high crime in inner-London boroughs. A few C02 values are extreme and cannot be checked against other indicators, but none is impossible, so a data error seemed unlikely. We therefore retained all observations, and assessed their influence on the fitted model directly (Section 3.7).
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrp{11.2cm}}
+\toprule
+Variable & Flagged & Notable values and decision \\
+\midrule
+C02 & 21 & 11 beyond 3 $\times$ IQR, e.g. Tonbridge and Malling DC 45\%, East Riding of Yorkshire UA $-$14\%. Kept, and C02 was the first variable eliminated. \\
+SACR & 14 & High-crime urban areas, 10 of them London boroughs (max Newham LB 42.3). Kept. \\
+Litter & 13 & Values of 17--24\%, mostly London boroughs and metropolitan districts. Kept. \\
+Smoking & 7 & Kept in the data, but the variable was excluded for another reason (Section 3.4). \\
+Participation & 5 & Five inner-London authorities, including City of London (25.7\%). Kept. \\
+ASU & 3 & City of London 53.9\% (median 24.4\%). Removing it changed r with Overall only from 0.10 to 0.07. Kept. \\
+ASB & 3 & Newham, Barking and Dagenham, Tower Hamlets (all LB). Kept, and influence checked. \\
+Hospital & 2 & Liverpool MD and Newcastle upon Tyne MD. Kept. \\
+Overall & 2 & Newham LB 56.0\%, Barking and Dagenham LB 56.6\%. Kept. \\
+\bottomrule
+\end{tabular}
+\caption{Values flagged by the 1.5 $\times$ IQR rule among all 318 authorities. Variables with no flagged values are not listed.}
+\end{table}
+
+\subsection{Variable Exclusion and Backward Elimination}
+
+Smoking values were heavily repeated. Of the 318 rows, 218 shared their value with at least one other row, and 198 of the 291 non-County rows still did. The repeats follow administrative geography. Hampshire CC and 11 of its District Councils all have Smoking = 725, and ten Surrey District Councils share 354, while Surrey CC has 357. This pattern is consistent with Smoking being recorded for wider service areas rather than for each authority. The repeats could also reflect rounding or genuinely equal figures, so we treat them as a reason for caution, not proof of error. Using an area-wide value as if it were authority-specific would misattribute it and induce dependence between rows. We therefore excluded Smoking from the candidate set before model selection, on data-quality grounds and not because of its p-value. Models that keep it are reported in Section 3.7.
+
+For model selection, we fitted a multiple linear regression by ordinary least squares, with Overall as the response, on the 288 authorities. The nine candidates were SACR, Litter, Hospital, C02, Stage, ASU, ASB, Participation and Belonging. Stage entered the model as three dummy variables, which compare stages 1, 2 and 3 with stage 0. The full model had R\textsuperscript{2} = 0.850 and adjusted R\textsuperscript{2} = 0.844 (Table 8). We used backward elimination, which starts from the full model and is generally preferred to forward selection (Heinze et al., 2018). At each step we computed the partial F-test for dropping each term, removed the term with the largest p-value, and refitted. We stopped when every remaining term had p < 0.05 (Table 5).
+
+\begin{table}[H]\centering\small
+\begin{tabular}{clcc}
+\toprule
+Step & Removed & p when removed & Adjusted R\textsuperscript{2} after removal \\
+\midrule
+0 & -- (full model) & -- & 0.8438 \\
+1 & C02 & 0.991 & 0.8443 \\
+2 & ASU & 0.934 & 0.8449 \\
+3 & SACR & 0.339 & 0.8449 \\
+4 & Litter & 0.136 & 0.8442 \\
+5 & Stage & 0.155 & 0.8430 \\
+6 & Belonging & 0.065 & 0.8416 \\
+\bottomrule
+\end{tabular}
+\caption{Backward elimination by partial F-tests (N = 288).}
+\end{table}
+
+Adjusted R\textsuperscript{2} barely changed. A joint partial F-test of the full model against the final model showed that the eight removed coefficients were not needed together (F = 1.48 on 8 and 276 df, p = 0.164). The result was the same with HC3 robust standard errors (F = 1.39, p = 0.199). Removal does not mean a variable is unimportant in practice. Belonging, for example, has r = 0.60 with Overall but adds little once ASB is in the model. Because the same data were used to select and to fit the model, the p-values in Section 3.5 are conditional on the selection and may overstate the evidence slightly (Berk et al., 2013; Heinze et al., 2018).
+
+\subsection{Final Regression Model}
+
+The final model, fitted to 288 authorities (Table 6), is
+
+\[ \widehat{\text{Overall}} = 95.92 - 0.855\,\text{ASB} - 0.00118\,\text{Hospital} + 0.188\,\text{Participation} \]
+
+It has R\textsuperscript{2} = 0.843, adjusted R\textsuperscript{2} = 0.842 and residual standard error 2.93 percentage points, against an SD of 7.36 for Overall in this sample. The overall F-test gives F = 509.4 on 3 and 284 df, p $<$ 0.001. ASB on its own gives R\textsuperscript{2} = 0.832, so Hospital and Participation together add about 0.01. With the other predictors held fixed, a one-percentage-point increase in ASB is associated with a 0.855-point decrease in Overall. In standardised terms, ASB's coefficient ($-$0.87) is more than ten times the size of those of Participation (0.08) and Hospital ($-$0.07).
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrcrrr}
+\toprule
+Term & Estimate & SE & HC3 SE & HC3 95\% CI & p & HC3 p & Std. coef. \\
+\midrule
+Intercept & 95.92 & 1.155 & 1.359 & (93.25, 98.60) & $<$ 0.001 & $<$ 0.001 & -- \\
+ASB & $-$0.855 & 0.028 & 0.037 & ($-$0.928, $-$0.781) & $<$ 0.001 & $<$ 0.001 & $-$0.87 \\
+Hospital (per 100) & $-$0.118 & 0.050 & 0.051 & ($-$0.217, $-$0.018) & 0.020 & 0.020 & $-$0.07 \\
+Participation & 0.188 & 0.057 & 0.072 & (0.046, 0.329) & 0.001 & 0.009 & 0.08 \\
+\bottomrule
+\end{tabular}
+\caption{Final model (N = 288). Hospital is scaled per 100 admissions per 100,000. SE and p are conventional. HC3 SE, the 95\% CI and HC3 p use HC3 robust standard errors (Section 3.6).}
+\end{table}
+
+\subsection{Regression Diagnostics}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\textwidth]{figures/fig3_diagnostics.pdf}
+\caption{Diagnostic plots for the final model (N = 288).}
+\end{figure}
+
+We checked linearity, constant variance, normality and independence of the errors, and also checked multicollinearity.
+
+The residuals vs fitted plot shows no systematic curvature (Figure 4, top left), and neither do the added-variable plots (Figure 7), so the linearity assumption appears reasonable.
+
+The constant-variance assumption is less secure. The scale--location plot trends downwards, which means residual spread is larger at lower fitted satisfaction. A studentised Breusch--Pagan test confirms this (BP = 29.0, 3 df, p $<$ 0.001). Heteroscedasticity does not bias the coefficient estimates, but it makes the usual standard errors unreliable, so we recomputed them with HC3 robust standard errors, a small-sample version of White's standard errors, and based the confidence intervals in Table 6 and Figure 3 on them. All three predictors remained significant at the 5\% level (Table 6). Because the backward elimination in Section 3.4 used conventional F-tests, we repeated it with HC3 robust tests. The repeated elimination removed the same six variables in the same order and kept the same three predictors.
+
+The normality assumption is only approximately met. The Q--Q plot is close to the line but shows slightly heavy tails, and the Shapiro--Wilk test marginally rejects normality at the 5\% level (W = 0.990, p = 0.048). With n = 288, the Central Limit Theorem makes the sampling distributions of the coefficient estimates approximately normal, so this mild departure is unlikely to materially affect our inference (Schmidt and Finan, 2018).
+
+The data are cross-sectional, so independence cannot be checked with an order-based test. Removing County Councils avoids counting the same residents twice, but nearby authorities may still share regional conditions, which we note as a limitation.
+
+Multicollinearity is not a concern, with VIFs of 1.46 for ASB, 1.54 for Hospital and 1.07 for Participation.
+
+Finally, adding authority type to the final model did not improve the fit (F = 1.22 on 3 and 281 df, p = 0.30, unchanged with HC3 robust standard errors, Figure 6), so we found no evidence that the model systematically misfits London boroughs or any other type.
+
+\subsection{Influential Observations and Sensitivity Analysis}
+
+Tower Hamlets LB has the largest Cook's distance (0.34, Figure 4, bottom right) and the only studentised residual above 3 (3.56, with leverage 0.10). Its Cook's distance is well below the usual 0.5 and 1 reference values, and there is no sign that its values are wrong, so we kept it and also refitted the model without it as a check. The other labelled authorities in Figure 4 are far less influential. Hyndburn DC has the next-largest studentised residual ($-$2.88), and Thurrock UA the next-largest Cook's distance (0.05). We also refitted the model at the earlier data steps, keeping Smoking (Models A and B). Because these models use different samples or predictors, we compare them mainly through standardised coefficients (Table 7).
+
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Model & Sample & N & ASB & Participation & Hospital & p & HC3 p & Adj. R\textsuperscript{2} \\
+\midrule
+A & Complete cases, with Smoking & 299 & $-$0.88 & 0.08 & $-$0.09 & 0.003 & 0.004 & 0.845 \\
+B & No County Councils, with Smoking & 288 & $-$0.88 & 0.08 & $-$0.09 & 0.004 & 0.005 & 0.844 \\
+Final & Smoking also removed & 288 & $-$0.87 & 0.08 & $-$0.07 & 0.020 & 0.020 & 0.842 \\
+No TH & Final, Tower Hamlets removed & 287 & $-$0.88 & 0.06 & $-$0.06 & 0.050 & 0.037 & 0.847 \\
+\bottomrule
+\end{tabular}
+\caption{Standardised coefficients under alternative choices. Both p-values test Hospital. p is conventional, and HC3 p uses HC3 robust standard errors. In Models A and B, backward elimination over all ten candidates selected the same three predictors plus Smoking (p = 0.031 and 0.032), although its HC3 p-values (0.056 and 0.054) did not reach the 5\% level.}
+\end{table}
+
+ASB is stable across every specification, and Participation stays positive and significant without Tower Hamlets (p = 0.008, HC3 p = 0.023). The evidence for Hospital is more sensitive to Tower Hamlets than that for ASB or Participation. Its coefficient stays negative without this authority, but its evidence weakens under both approaches. The conventional p-value rises from 0.020 to 0.050, close to the 5\% level, and the HC3 p-value rises from 0.020 to 0.037. This is why we give it less weight in Section 2.
+
+\subsection{Reproducibility}
+
+All analyses were run in R version 4.6.1 (R Core Team, 2026) using base functions plus \texttt{car} for VIFs and added-variable plots (Fox et al., 2026), \texttt{lmtest} for the Breusch--Pagan test and robust coefficient tests (Hothorn et al., 2022) and \texttt{sandwich} for HC3 standard errors (Zeileis et al., 2020). Starting from the unchanged \texttt{Project2026data.csv}, we kept complete cases on the ten candidates and Overall (N = 299), removed County Councils (N = 288), treated Stage as a factor, excluded Smoking and ran backward elimination with partial F-tests at the 5\% level, then repeated it with HC3 robust tests. Appendix A gives annotated code that reproduces every number in Sections 1--3, and the full analysis is available in the project repository.
+
+
+\clearpage
+\section{Appendix}
+
+\subsection*{A. Annotated R Code}\addcontentsline{toc}{subsection}{A. Annotated R Code}
+
+The complete set of analysis scripts, together with the generated figures and result tables, is available at \url{https://github.com/kunhee2e/ISDS-group-project}. The code below reproduces every number in Sections 1--3.
+
+\begin{lstlisting}
+# ISDS Group 6: annotated analysis code (reproduces every number in Sections 1-3)
+# Run from the folder that contains Project2026data.csv
+library(car)        # vif(), avPlots()
+library(lmtest)     # bptest(), coeftest()
+library(sandwich)   # vcovHC() for HC3 robust standard errors
+
+# Data: 318 authorities, 12 variables
+df <- read.csv("Project2026data.csv", stringsAsFactors = FALSE)
+dim(df)                                        # 318 authorities, 12 variables
+df$Type <- sub(".* ", "", df$Authority)        # CC, DC, LB, MD or UA from the name
+num <- c("SACR", "Litter", "Hospital", "Smoking", "C02", "ASU", "ASB",
+         "Participation", "Belonging", "Overall")
+colSums(is.na(df)); df$Authority[!complete.cases(df[num])]   # 21 cells, 19 rows
+table(df$Type); table(df$Stage)                # types; Stage 35, 138, 134, 11
+pct <- c("Litter", "ASU", "ASB", "Participation", "Belonging", "Overall")
+all(df[pct] >= 0 & df[pct] <= 100, na.rm = TRUE); all(df$Stage %in% 0:4)   # validity
+range(df$C02, na.rm = TRUE)                    # % change, so negatives are valid
+round(t(sapply(df[num], function(x) c(n = sum(!is.na(x)), mean = mean(x, na.rm = TRUE),
+  sd = sd(x, na.rm = TRUE), quantile(x, c(0, .5, 1), na.rm = TRUE),
+  r = cor(x, df$Overall, use = "complete.obs")))), 2)        # Table 2
+quantile(df$Overall, c(.1, .9))                # 71.0 and 89.3 (Section 2.1)
+with(df, mean((Overall - mean(Overall))^3) / sd(Overall)^3)   # skewness -0.63
+
+# Outlier screen (1.5 x IQR, Table 4); flagged values were all retained
+flag <- function(v, k = 1.5) { x <- df[[v]]; q <- quantile(x, c(.25, .75), na.rm = TRUE)
+  o <- which(x < q[1] - k * diff(q) | x > q[2] + k * diff(q)); df[o, c("Authority", v)] }
+sapply(num, function(v) nrow(flag(v)))         # counts in Table 4
+lapply(setNames(num, num), flag); nrow(flag("C02", k = 3))   # examples; C02 11
+london <- grepl("City of London", df$Authority)
+cor(df$ASU[!london], df$Overall[!london])     # 0.07 without City of London
+
+# Smoking is shared across wider health areas (Section 3.4)
+shared <- function(d) { t <- table(d$Smoking); sum(d$Smoking %in% as.numeric(names(t)[t > 1])) }
+shared(df); shared(df[df$Type != "CC", ])      # 218 of 318, 198 of 291
+df[df$Smoking %in% c(725, 354, 357), c("Authority", "Smoking")]   # Hampshire, Surrey
+
+# Model sample: complete cases, County Councils removed
+cand <- c("SACR", "Litter", "Hospital", "Smoking", "C02", "Stage", "ASU",
+          "ASB", "Participation", "Belonging")
+complete <- complete.cases(df[, c(cand, "Overall")])
+A <- df[complete, ]; A$Stage <- factor(A$Stage)          # 299 rows (Model A)
+M <- A[A$Type != "CC", ]; c(nrow(A), nrow(M))             # 299 and 288 rows
+sum(complete.cases(df[c("ASB", "Hospital", "Participation", "Overall")]) &
+    df$Type != "CC")                           # 289: Reigate and Banstead DC (kept out)
+round(cor(M[, c("ASB", "SACR", "Belonging", "Hospital")]), 2)   # 0.72, -0.63, 0.56
+aggregate(cbind(ASB, Overall) ~ Type, data = M, FUN = mean)     # Section 2.2
+
+# Backward elimination with partial F-tests (hc3 = TRUE uses HC3 robust Wald tests instead)
+backward <- function(vars, data, hc3 = FALSE) {
+  cur <- lm(reformulate(vars, "Overall"), data = data)
+  repeat {
+    tests <- drop1(cur, test = "F")[-1, ]
+    if (hc3) tests[, "Pr(>F)"] <- sapply(rownames(tests), function(v) waldtest(lm(update(formula(cur),
+      paste(". ~ . -", v)), data = data), cur, vcov = function(z) vcovHC(z, type = "HC3"))[2, 4])
+    worst <- which.max(tests[, "Pr(>F)"])
+    if (tests[worst, "Pr(>F)"] < 0.05) return(format(formula(cur)))  # stop: all p < 0.05
+    cur <- lm(update(formula(cur), paste(". ~ . -", rownames(tests)[worst])), data = data)
+    cat("remove", rownames(tests)[worst], "p =", round(tests[worst, "Pr(>F)"], 3),
+        "adj R2 =", round(summary(cur)$adj.r.squared, 4), "\n")   # Table 5
+  }
+}
+full <- lm(reformulate(setdiff(cand, "Smoking"), "Overall"), data = M)
+summary(full)                                  # Table 8: full model (Hospital x 100)
+backward(setdiff(cand, "Smoking"), M)         # Smoking excluded beforehand
+backward(cand, A); backward(cand, M)           # Models A and B keep Smoking (Table 7)
+backward(setdiff(cand, "Smoking"), M, hc3 = TRUE)   # same removals with HC3 tests (Section 3.6)
+fm <- lm(Overall ~ ASB + Hospital + Participation, data = M)    # final model
+
+# Final model (Table 6)
+summary(fm); sd(M$Overall)                     # adj. R2 0.842, sigma 2.93, SD 7.36
+summary(lm(Overall ~ ASB, data = M))$r.squared   # 0.832 with ASB alone (Section 3.5)
+hc3 <- function(x) vcovHC(x, type = "HC3"); se3 <- sqrt(diag(hc3(fm)))   # HC3 robust SEs
+ci3 <- coef(fm) + outer(se3, c(-1, 1)) * qt(0.975, df.residual(fm)); ci3   # HC3 95% CIs
+anova(fm, full); waldtest(fm, full, vcov = hc3, test = "F")   # joint test; HC3 F 1.39, p 0.199
+iq <- sapply(M[c("ASB", "Hospital", "Participation")], quantile, c(.25, .75))
+iq; coef(fm)[-1] * (iq[2, ] - iq[1, ])         # typical differences (Figure 3)
+ci3[-1, ] * (iq[2, ] - iq[1, ])                # their HC3 95% intervals
+
+# Diagnostics (Figure 4)
+par(mfrow = c(2, 2)); plot(fm, which = 1:4)
+bptest(fm); shapiro.test(resid(fm))            # constant variance, normality
+vif(fm); avPlots(fm)                           # VIF; Figure 7
+coeftest(fm, vcov = vcovHC(fm, type = "HC3"))  # robust standard errors
+cd <- setNames(cooks.distance(fm), M$Authority)
+head(sort(cd, decreasing = TRUE), 3)           # Tower Hamlets 0.34
+th <- which.max(cd); c(rstudent = rstudent(fm)[[th]], leverage = hatvalues(fm)[[th]])   # 3.56, 0.10
+rs <- setNames(rstudent(fm), M$Authority); head(rs[order(-abs(rs))], 2); sum(abs(rs) > 3)  # 1 above 3
+ft <- update(fm, . ~ . + Type); anova(fm, ft); waldtest(fm, ft, vcov = hc3, test = "F")  # type
+
+# Sensitivity and robustness (Table 7)
+check <- function(m) { d <- m$model; d[] <- lapply(d, function(x) c(scale(x)))
+  p <- summary(m)$coefficients[, 4]; h <- coeftest(m, vcov = vcovHC(m, type = "HC3"))[, 4]
+  c(round(coef(lm(formula(m), data = d))[-1], 2), p_Hospital = round(p[["Hospital"]], 3),
+    HC3_Hospital = round(h[["Hospital"]], 3), p_Participation = round(p[["Participation"]], 3),
+    HC3_Participation = round(h[["Participation"]], 3), adj_R2 = round(summary(m)$adj.r.squared, 3)) }
+f4 <- Overall ~ ASB + Hospital + Participation + Smoking
+check(lm(f4, data = A)); check(lm(f4, data = M)); check(fm)    # A, B, Final
+check(update(fm, data = M[M$Authority != "Tower Hamlets LB", ]))   # without TH
+sapply(list(A = A, B = M), function(d) { m <- lm(f4, data = d)   # Smoking in Models A and B
+  c(p = summary(m)$coefficients["Smoking", 4],                     # 0.031, 0.032
+    HC3 = coeftest(m, vcov = vcovHC(m, type = "HC3"))["Smoking", 4]) })   # 0.056, 0.054
+coef(update(fm, data = M[M$Authority != "Tower Hamlets LB", ]))  # -0.880, 0.152
+\end{lstlisting}
+
+\subsection*{B. Supplementary Figures and Results}\addcontentsline{toc}{subsection}{B. Supplementary Figures and Results}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.88\textwidth]{figures/figA1_histograms.pdf}
+\caption{Distributions of all numeric variables, using all available values for the 318 authorities.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.7\textwidth]{figures/figA2_type.pdf}
+\caption{Residuals of the final model by authority type (N = 288).}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\textwidth]{figures/figA3_avplots.pdf}
+\caption{Added-variable plots for the final model. Each panel shows the link between Overall and one predictor after removing the part explained by the other two. The slopes equal the coefficients in Table 6. For Hospital, the plot uses admissions per 100,000, so its slope is one-hundredth of the per-100 value in Table 6.}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Term & Estimate & SE & p \\
+\midrule
+Intercept & 90.692 & 2.952 & $<$ 0.001 \\
+SACR & 0.039 & 0.041 & 0.344 \\
+Litter & $-$0.068 & 0.042 & 0.110 \\
+Hospital (per 100) & $-$0.155 & 0.053 & 0.004 \\
+C02 & 0.000 & 0.038 & 0.991 \\
+Stage 1 & $-$0.042 & 0.577 & 0.942 \\
+Stage 2 & 0.276 & 0.580 & 0.635 \\
+Stage 3 & 2.074 & 1.081 & 0.056 \\
+ASU & 0.004 & 0.050 & 0.934 \\
+ASB & $-$0.815 & 0.041 & $<$ 0.001 \\
+Participation & 0.155 & 0.062 & 0.014 \\
+Belonging & 0.087 & 0.040 & 0.029 \\
+\bottomrule
+\end{tabular}
+\caption{Full nine-predictor model before elimination (N = 288, R\textsuperscript{2} = 0.850, adjusted R\textsuperscript{2} = 0.844). Hospital is scaled per 100 admissions per 100,000, as in Table 6. Belonging was significant here (p = 0.029) but not once the other five variables had been removed (p = 0.065, Table 5).}
+\end{table}
+
+
+\clearpage
+\section*{References}\addcontentsline{toc}{section}{References}
+\begingroup\setlength{\parindent}{-1.5em}\setlength{\leftskip}{1.5em}\small
+
+Berk, R., Brown, L., Buja, A., Zhang, K. and Zhao, L. (2013) `Valid post-selection inference', The Annals of Statistics, 41(2), pp. 802--837. \url{https://doi.org/10.1214/12-AOS1077}
+
+Fox, J., Weisberg, S. and Price, B. (2026) car: Companion to Applied Regression. R package. \url{https://doi.org/10.32614/CRAN.package.car}
+
+GOV.UK (n.d.) data.gov.uk: Find open data. \url{https://www.data.gov.uk/}
+
+Heinze, G., Wallisch, C. and Dunkler, D. (2018) `Variable selection -- A review and recommendations for the practicing statistician', Biometrical Journal, 60(3), pp. 431--449. \url{https://doi.org/10.1002/bimj.201700067}
+
+Hipp, J.R. (2010) `What is the ``neighbourhood'' in neighbourhood satisfaction? Comparing the effects of structural characteristics measured at the micro-neighbourhood and tract levels', Urban Studies, 47(12), pp. 2517--2536. \url{https://doi.org/10.1177/0042098009359950}
+
+Hothorn, T., Zeileis, A., Farebrother, R.W. and Cummins, C. (2022) lmtest: Testing Linear Regression Models. R package version 0.9-40. \url{https://doi.org/10.32614/CRAN.package.lmtest}
+
+Podsakoff, P.M., MacKenzie, S.B. and Podsakoff, N.P. (2012) `Sources of method bias in social science research and recommendations on how to control it', Annual Review of Psychology, 63, pp. 539--569. \url{https://doi.org/10.1146/annurev-psych-120710-100452}
+
+R Core Team (2026) R: A Language and Environment for Statistical Computing. Vienna: R Foundation for Statistical Computing. \url{https://www.R-project.org/}
+
+Schmidt, A.F. and Finan, C. (2018) `Linear regression and the normality assumption', Journal of Clinical Epidemiology, 98, pp. 146--151. \url{https://doi.org/10.1016/j.jclinepi.2017.12.006}
+
+Zeileis, A., Köll, S. and Graham, N. (2020) `Various versatile variances: an object-oriented implementation of clustered covariances in R', Journal of Statistical Software, 95(1), pp. 1--36. \url{https://doi.org/10.18637/jss.v095.i01}
+
+
+\par\endgroup
+\end{document}

@@ -6,3 +6,9 @@
 
 # macOS
 .DS_Store
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
