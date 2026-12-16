@@ -13,7 +13,7 @@ fm <- lm(Overall ~ ASB + Hospital + Participation, data = M)
 blue <- "#0072B2"; orange <- "#D55E00"; grey <- "grey40"
 hy <- function(x) gsub("-", "\uad", x, fixed = TRUE)   # pdf() draws "-" in text as a minus sign; use a true hyphen
 
-# Figure 1: ASB vs Overall (findings)
+# Figure 2: ASB vs Overall (Section 2.2)
 pdf("Report/figures/fig1_asb_overall.pdf", width = 6.5, height = 3.6)
 par(mar = c(4.2, 4.2, 1, 1))
 plot(M$ASB, M$Overall, pch = 16, col = adjustcolor(blue, 0.55), cex = 0.8,
@@ -26,7 +26,7 @@ legend("topright", c("One local authority (288 in total)", hy("Straight-line tre
        pch = c(16, NA), lty = c(NA, 1), lwd = c(NA, 2), col = c(blue, orange), bty = "n", cex = 0.8)
 dev.off()
 
-# Figure 2: typical-difference effects with 95% CI (findings)
+# Figure 3: typical-difference effects with 95% CI (Sections 2.2 to 2.4)
 library(sandwich); se3 <- sqrt(diag(vcovHC(fm, type = "HC3")))   # White's (HC3) robust SEs
 ci <- (coef(fm) + outer(se3, c(-1, 1)) * qt(0.975, df.residual(fm)))[-1, ]
 iq <- sapply(M[, c("ASB", "Hospital", "Participation")], IQR)
@@ -49,14 +49,14 @@ axis(2, at = y, labels = eff$lab, las = 1, cex.axis = 0.8, tick = FALSE)
 text(eff$est, y, sprintf("%+.1f", eff$est), pos = 3, cex = 0.8)
 dev.off()
 
-# Figure 3: diagnostics 2x2 (methodology)
+# Figure 4: diagnostics 2x2 (Section 3.6)
 pdf("Report/figures/fig3_diagnostics.pdf", width = 7, height = 5.6)
 par(mfrow = c(2, 2), mar = c(4, 4, 2.2, 1))
 caps <- as.list(hy(c("Residuals vs fitted", "Normal Q-Q", "Scale-location", "Cook's distance", "", "")))
 ids <- sub(" (LB|UA|MD|DC)$", "", M$Authority)
 plot(fm, which = 1, sub.caption = "", caption = caps, id.n = 2,
      labels.id = ids)
-plot(fm, which = 2, sub.caption = "", caption = caps, id.n = 2,
+plot(fm, which = 2, sub.caption = "", caption = caps, id.n = 1,   # one label, so it does not cover the lowest points
      labels.id = ids)
 plot(fm, which = 3, sub.caption = "", caption = caps, id.n = 2,
      labels.id = ids)
@@ -64,7 +64,7 @@ plot(fm, which = 4, sub.caption = "", caption = caps, id.n = 2,
      labels.id = ids)
 dev.off()
 
-# Appendix figure A1: histograms of all numeric variables (318 authorities)
+# Figure 5: histograms of all numeric variables, 318 authorities (Appendix B)
 pdf("Report/figures/figA1_histograms.pdf", width = 7, height = 4.6)
 par(mfrow = c(2, 5), mar = c(4, 3, 2, 0.5), oma = c(0, 1.6, 0, 0))
 labs <- c(SACR = "per 1,000", Litter = "%", Hospital = "per 100,000", Smoking = "per 100,000",
@@ -75,17 +75,17 @@ for (v in names(labs)) hist(df[[v]], breaks = if (v %in% names(brk)) brk[[v]] el
 mtext("Number of authorities", side = 2, outer = TRUE, line = 0.4, cex = 0.8)
 dev.off()
 
-# Appendix figure A2: residuals by authority type
+# Figure 6: residuals by authority type (Appendix B)
 pdf("Report/figures/figA2_type.pdf", width = 6.5, height = 2.8)
 par(mar = c(4, 4.2, 1, 1))
 nt <- table(M$Type)
 boxplot(resid(fm) ~ factor(M$Type, labels = sprintf("%s\n(n = %d)", c("District Council", "London Borough",
         "Metropolitan District", "Unitary Authority"), nt)),
-        col = "grey85", las = 1, ylab = "Residual (pp)", xlab = "", cex.axis = 0.75)
+        col = "grey85", las = 1, ylab = "Residual (percentage points)", xlab = "", cex.axis = 0.75)
 abline(h = 0, lty = 2, col = grey)
 dev.off()
 
-# Figure: distribution of Overall (findings 2.1)
+# Figure 1: distribution of Overall (Section 2.1)
 pdf("Report/figures/fig0_overall_hist.pdf", width = 6.5, height = 2.5)
 par(mar = c(4.2, 4.2, 0.8, 1))
 hist(df$Overall, breaks = seq(54, 96, 2), col = adjustcolor(blue, 0.6), border = "white", las = 1,
@@ -95,7 +95,7 @@ legend("topleft", sprintf("Average across 318 authorities: %.1f%%", mean(df$Over
        lty = 2, lwd = 2, col = orange, bty = "n", cex = 0.8)
 dev.off()
 
-# Appendix figure: added-variable plots for the final model
+# Figure 7: added-variable plots for the final model (Appendix B)
 suppressMessages(library(car))
 pdf("Report/figures/figA3_avplots.pdf", width = 7, height = 2.6)
 par(mfrow = c(1, 3), mar = c(4.2, 4.2, 2, 0.8))

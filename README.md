@@ -22,7 +22,7 @@ Using government data on 318 English local authorities, we asked which local ind
 
 1. **Data checks.** Ranges, missing values (21 cells in 19 authorities) and 1.5 × IQR outlier screening. No values were changed and all flagged values were kept.
 2. **Sample.** Complete cases (N = 299), then County Councils removed because some or all of their District Councils also appear in the data, so the same residents would be counted twice (N = 288).
-3. **Variables.** Smoking was excluded before modelling because its values repeat across wider service areas (for example, Hampshire County Council and 11 of its District Councils all share 725).
+3. **Variables.** Smoking was excluded before modelling because its values appear to be shared across wider service areas (for example, Hampshire County Council and 11 of its District Councils all share 725).
 4. **Model selection.** Multiple linear regression with backward elimination by partial F-tests at the 5% level, from nine candidate predictors, repeated with HC3 robust tests (same result).
 5. **Diagnostics.** Residual plots, Breusch–Pagan test with HC3 robust standard errors, Shapiro–Wilk test, VIFs, Cook's distance and a refit without the most influential authority (Tower Hamlets).
 6. **Robustness.** The same analysis at each earlier data step (Models A and B, which keep Smoking).
